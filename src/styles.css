@@ -1,0 +1,205 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * TerraCota design system — tons terrosos, verde suave, bege/off-white.
+ * Todas as cores em oklch. Nunca usar cores fixas nos componentes.
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-clay: var(--clay);
+  --color-clay-soft: var(--clay-soft);
+  --color-leaf: var(--leaf);
+  --color-leaf-soft: var(--leaf-soft);
+  --color-sand: var(--sand);
+  --color-cocoa: var(--cocoa);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+}
+
+:root {
+  --radius: 1.25rem;
+
+  --background: oklch(0.977 0.011 84);
+  --foreground: oklch(0.28 0.03 60);
+
+  --card: oklch(0.995 0.005 90);
+  --card-foreground: oklch(0.28 0.03 60);
+  --popover: oklch(0.995 0.005 90);
+  --popover-foreground: oklch(0.28 0.03 60);
+
+  /* terracota */
+  --primary: oklch(0.585 0.115 45);
+  --primary-foreground: oklch(0.985 0.008 85);
+
+  /* verde suave */
+  --secondary: oklch(0.92 0.03 145);
+  --secondary-foreground: oklch(0.35 0.05 150);
+
+  --muted: oklch(0.945 0.016 85);
+  --muted-foreground: oklch(0.5 0.025 60);
+
+  --accent: oklch(0.6 0.07 150);
+  --accent-foreground: oklch(0.985 0.008 85);
+
+  --destructive: oklch(0.577 0.19 27);
+  --destructive-foreground: oklch(0.985 0.008 85);
+
+  --border: oklch(0.9 0.018 80);
+  --input: oklch(0.9 0.018 80);
+  --ring: oklch(0.585 0.115 45);
+
+  --clay: oklch(0.585 0.115 45);
+  --clay-soft: oklch(0.88 0.045 55);
+  --leaf: oklch(0.55 0.075 152);
+  --leaf-soft: oklch(0.93 0.032 150);
+  --sand: oklch(0.955 0.018 82);
+  --cocoa: oklch(0.36 0.045 45);
+
+  --chart-1: oklch(0.585 0.115 45);
+  --chart-2: oklch(0.55 0.075 152);
+  --chart-3: oklch(0.36 0.045 45);
+  --chart-4: oklch(0.88 0.045 55);
+  --chart-5: oklch(0.93 0.032 150);
+
+  --sidebar: oklch(0.955 0.018 82);
+  --sidebar-foreground: oklch(0.28 0.03 60);
+  --sidebar-primary: oklch(0.585 0.115 45);
+  --sidebar-primary-foreground: oklch(0.985 0.008 85);
+  --sidebar-accent: oklch(0.93 0.032 150);
+  --sidebar-accent-foreground: oklch(0.35 0.05 150);
+  --sidebar-border: oklch(0.9 0.018 80);
+  --sidebar-ring: oklch(0.585 0.115 45);
+
+  --gradient-clay: linear-gradient(135deg, var(--clay), oklch(0.66 0.1 60));
+  --gradient-warm: linear-gradient(180deg, var(--sand), var(--background));
+  --shadow-soft: 0 18px 40px -24px oklch(0.36 0.045 45 / 0.45);
+  --shadow-lift: 0 28px 60px -28px oklch(0.36 0.045 45 / 0.55);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.015em;
+  }
+}
+
+@utility surface-card {
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-soft);
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+
+  &:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lift);
+    border-color: color-mix(in oklab, var(--clay) 45%, transparent);
+  }
+}
+
+@utility reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@utility reveal-in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@utility input-base {
+  width: 100%;
+  border-radius: 1rem;
+  border: 1px solid var(--border);
+  background-color: var(--background);
+  padding: 0.85rem 1rem;
+  font-size: 0.9rem;
+  color: var(--foreground);
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+
+  &::placeholder {
+    color: var(--muted-foreground);
+  }
+
+  &:focus {
+    outline: none;
+    border-color: var(--clay);
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--clay) 18%, transparent);
+  }
+}
