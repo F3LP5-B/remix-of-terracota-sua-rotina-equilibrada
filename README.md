@@ -1,10 +1,42 @@
-# TerraCota: Sua Rotina Equilibrada
 
-A TerraCota é uma empresa de alimentação saudável que oferece refeições prontas (marmitas) e planos alimentares personalizados, buscando tornar uma alimentação equilibrada mais simples, prática e adaptada à rotina de cada cliente.
+# TerraCota — Sua Rotina Equilibrada
 
-A proposta da empresa é oferecer uma experiência completa, unindo praticidade, alimentação saudável e personalização. O cliente pode receber refeições preparadas de acordo com seus objetivos e necessidades, tornando mais fácil manter uma alimentação equilibrada no dia a dia.
+![Status](https://img.shields.io/badge/status-em%20desenvolvimento-yellow)
+![React](https://img.shields.io/badge/React-2026-blue?logo=react)
+![TypeScript](https://img.shields.io/badge/TypeScript-2026-blue?logo=typescript)
+![Vite](https://img.shields.io/badge/Vite-2026-purple?logo=vite)
 
-A TerraCota também possui um compromisso com a sustentabilidade por meio de um sistema de embalagens reutilizáveis. O cliente recebe suas refeições nas embalagens da empresa e, após o consumo, elas podem ser devolvidas para serem higienizadas e reutilizadas, reduzindo a geração de resíduos.
+A **TerraCota** é uma plataforma voltada para alimentação saudável, oferecendo refeições prontas e planos alimentares personalizados de acordo com os objetivos e a rotina de cada cliente.
+
+O projeto busca unir **praticidade, personalização e sustentabilidade**, facilitando a adoção de uma alimentação equilibrada no dia a dia.
+
+## Funcionalidades
+
+* Apresentação dos serviços e planos alimentares
+* Interface responsiva
+* Informações sobre a empresa
+* Sistema de embalagens reutilizáveis
+* Design focado em experiência do usuário
+
+## Tecnologias
+
+* React
+* TypeScript
+* Vite
+* Tailwind CSS
+
+## Execução
+
+```bash
+git clone https://github.com/F3LP5-B/remix-of-terracota-sua-rotina-equilibrada.git
+cd remix-of-terracota-sua-rotina-equilibrada
+npm install
+npm run dev
+```
+
+## Status
+
+Em desenvolvimento.
 
 
 
