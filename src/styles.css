@@ -90,7 +90,7 @@
 
   --border: oklch(0.9 0.018 80);
   --input: oklch(0.9 0.018 80);
-  --ring: oklch(0.585 0.115 45);
+  --ring: oklch(0.55 0.075 152);
 
   --clay: oklch(0.585 0.115 45);
   --clay-soft: oklch(0.88 0.045 55);
@@ -199,7 +199,7 @@
 
   &:focus {
     outline: none;
-    border-color: var(--clay);
-    box-shadow: 0 0 0 3px color-mix(in oklab, var(--clay) 18%, transparent);
+    border-color: var(--leaf);
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--leaf) 22%, transparent);
   }
 }
