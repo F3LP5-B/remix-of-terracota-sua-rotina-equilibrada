@@ -162,6 +162,19 @@
   }
 }
 
+@utility menu-board {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--secondary-foreground);
+  background-image:
+    radial-gradient(circle at 14% 14%, color-mix(in oklab, var(--leaf-soft) 18%, transparent) 0 2px, transparent 2.5px),
+    radial-gradient(circle at 82% 72%, color-mix(in oklab, var(--leaf-soft) 14%, transparent) 0 1.5px, transparent 2px),
+    repeating-linear-gradient(135deg, color-mix(in oklab, var(--leaf-soft) 5%, transparent) 0 1px, transparent 1px 7px);
+  background-size: 22px 22px, 31px 31px, auto;
+  border: 1px solid color-mix(in oklab, var(--leaf) 65%, var(--secondary-foreground));
+  box-shadow: var(--shadow-lift);
+}
+
 @utility reveal {
   opacity: 0;
   transform: translateY(28px);
