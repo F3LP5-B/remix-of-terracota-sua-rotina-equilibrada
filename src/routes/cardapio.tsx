@@ -1,7 +1,37 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
+import { Beef, Flame, Leaf, Wheat, type LucideIcon } from "lucide-react";
 import { Page, PageIntro } from "@/components/site/Page";
 import dish1 from "@/assets/dish-1.jpg"; import dish2 from "@/assets/dish-2.jpg"; import dish3 from "@/assets/dish-3.jpg"; import dish4 from "@/assets/dish-4.jpg"; import dish5 from "@/assets/dish-5.jpg"; import dish6 from "@/assets/dish-6.jpg";
-const dishes = [["Frango grelhado com arroz integral", "Almoço", dish1, "Peito de frango grelhado, arroz integral e legumes no vapor."], ["Peixe branco com purê de abóbora", "Jantar", dish2, "Filé de peixe assado, purê rústico e aspargos."], ["Bowl de grão-de-bico e abóbora", "Vegetarianas", dish3, "Grão-de-bico, abóbora assada, folhas e molho de tahine."], ["Carne magra com lentilha", "Proteicas", dish4, "Tiras de carne grelhada, lentilha e vagem crocante."], ["Peixe com cuscuz marroquino", "Equilibradas", dish5, "Peixe grelhado com cuscuz, tomate e pepino."], ["Almôndegas de peru com abobrinha", "Jantar", dish6, "Almôndegas ao molho leve com espaguete de abobrinha."]] as const;
+
+const dishes = [
+  { name: "Frango grelhado com arroz integral", category: "Almoço", image: dish1, description: "Peito de frango grelhado, arroz integral e legumes no vapor.", calories: 485, protein: 38, carbs: 52 },
+  { name: "Peixe branco com purê de abóbora", category: "Jantar", image: dish2, description: "Filé de peixe assado, purê rústico e aspargos.", calories: 410, protein: 34, carbs: 39 },
+  { name: "Bowl de grão-de-bico e abóbora", category: "Vegetarianas", image: dish3, description: "Grão-de-bico, abóbora assada, folhas e molho de tahine.", calories: 430, protein: 17, carbs: 56 },
+  { name: "Carne magra com lentilha", category: "Proteicas", image: dish4, description: "Tiras de carne grelhada, lentilha e vagem crocante.", calories: 465, protein: 42, carbs: 37 },
+  { name: "Peixe com cuscuz marroquino", category: "Equilibradas", image: dish5, description: "Peixe grelhado com cuscuz, tomate e pepino.", calories: 445, protein: 32, carbs: 49 },
+  { name: "Almôndegas de peru com abobrinha", category: "Jantar", image: dish6, description: "Almôndegas ao molho leve com espaguete de abobrinha.", calories: 395, protein: 36, carbs: 29 },
+] as const;
+
+const categories = ["Todos", "Almoço", "Jantar", "Vegetarianas", "Proteicas", "Equilibradas"];
 export const Route = createFileRoute("/cardapio")({ component: Menu });
-function Menu() { const [category, setCategory] = useState("Todos"); const categories = ["Todos", "Almoço", "Jantar", "Vegetarianas", "Proteicas", "Equilibradas"]; const filtered = category === "Todos" ? dishes : dishes.filter((dish) => dish[1] === category); return <Page><PageIntro eyebrow="Cardápio" title="Sabor pensado para cada momento do seu dia." text="Este cardápio é uma amostra. As refeições podem ser adaptadas às necessidades e preferências de cada cliente." /><section className="py-16 lg:py-24"><div className="mx-auto max-w-7xl px-5 lg:px-8"><div className="flex flex-wrap gap-2.5">{categories.map((item) => <button key={item} onClick={() => setCategory(item)} aria-pressed={category === item} className={`rounded-full border px-4 py-2.5 text-sm transition-colors ${category === item ? "border-leaf bg-leaf text-primary-foreground" : "border-border bg-card text-muted-foreground hover:border-leaf hover:text-secondary-foreground"}`}>{item}</button>)}</div><div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{filtered.map(([name, type, image, description]) => <article key={name} className="surface-card overflow-hidden rounded-3xl"><div className="aspect-4/3 overflow-hidden"><img src={image} alt={name} className="h-full w-full object-cover transition-transform duration-500 hover:scale-105" /></div><div className="p-6"><span className="text-xs font-medium tracking-wide text-leaf uppercase">{type}</span><h2 className="mt-2 text-xl leading-snug text-cocoa">{name}</h2><p className="mt-2 text-sm leading-relaxed text-muted-foreground">{description}</p></div></article>)}</div></div></section></Page>; }
+
+function Menu() {
+  const [category, setCategory] = useState("Todos");
+  const filtered = category === "Todos" ? dishes : dishes.filter((dish) => dish.category === category);
+
+  return <Page>
+    <PageIntro eyebrow="Cardápio" title="Sabor pensado para cada momento do seu dia." text="Refeições completas, preparadas com ingredientes de verdade e informações claras para você escolher bem." />
+    <section className="pb-16 pt-6 lg:pb-24">
+      <div className="mx-auto max-w-7xl px-5 lg:px-8">
+        <div className="rounded-[2rem] border border-leaf/30 bg-leaf-soft/65 p-5 sm:p-7">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between"><div><p className="flex items-center gap-2 text-xs font-bold tracking-[.16em] text-secondary-foreground uppercase"><Leaf className="h-4 w-4" />Escolha sua refeição</p><p className="mt-2 text-sm text-secondary-foreground/80">Valores nutricionais médios por porção.</p></div><span className="w-fit rounded-full bg-card px-4 py-2 text-sm font-medium text-secondary-foreground shadow-[var(--shadow-soft)]">{filtered.length} opções no cardápio</span></div>
+          <div className="mt-6 flex flex-wrap gap-2.5">{categories.map((item) => <button key={item} onClick={() => setCategory(item)} aria-pressed={category === item} className={`rounded-full border px-4 py-2.5 text-sm font-medium transition-all ${category === item ? "border-leaf bg-leaf text-primary-foreground shadow-[var(--shadow-soft)]" : "border-leaf/30 bg-card text-secondary-foreground hover:-translate-y-0.5 hover:border-leaf hover:bg-background"}`}>{item}</button>)}</div>
+        </div>
+        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{filtered.map((dish) => <article key={dish.name} className="surface-card group overflow-hidden rounded-3xl"><div className="relative aspect-4/3 overflow-hidden"><img src={dish.image} alt={dish.name} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" /><span className="absolute left-4 top-4 rounded-full bg-leaf px-3 py-1.5 text-xs font-bold tracking-wide text-primary-foreground shadow-[var(--shadow-soft)]">{dish.category}</span></div><div className="p-6"><h2 className="text-xl leading-snug text-cocoa">{dish.name}</h2><p className="mt-2 min-h-11 text-sm leading-relaxed text-muted-foreground">{dish.description}</p><div className="mt-5 border-y border-leaf/25 py-4"><p className="text-[0.68rem] font-bold tracking-[.14em] text-secondary-foreground uppercase">Informação nutricional</p><dl className="mt-3 grid grid-cols-3 gap-2"><Nutrition icon={Flame} label="Calorias" value={`${dish.calories} kcal`} /><Nutrition icon={Beef} label="Proteínas" value={`${dish.protein} g`} /><Nutrition icon={Wheat} label="Carboidratos" value={`${dish.carbs} g`} /></dl></div><p className="mt-4 text-xs font-medium text-secondary-foreground">Porção individual • pronta para aquecer</p></div></article>)}</div>
+      </div>
+    </section>
+  </Page>;
+}
+
+function Nutrition({ icon: Icon, label, value }: { icon: LucideIcon; label: string; value: string }) { return <div><dt className="flex items-center gap-1 text-[0.68rem] text-muted-foreground"><Icon className="h-3.5 w-3.5 text-leaf" />{label}</dt><dd className="mt-1 text-sm font-bold text-cocoa">{value}</dd></div>; }
