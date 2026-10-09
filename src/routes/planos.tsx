@@ -7,7 +7,7 @@ const plans = [
   {
     name: "Padrão Terra-Cota",
     tagline: "Para quem quer constância com um acompanhamento bem estruturado.",
-    price: "R$ 229,90",
+    price: "R$ 329,90",
     detail: "5 marmitas com almoço",
     cadence: "Consulta com nutricionista a cada 40 dias",
     features: ["5 marmitas prontas para o almoço", "Consulta inicial com nutricionista", "Consulta com nutricionista a cada 40 dias", "Foco em praticidade e rotina equilibrada"],
@@ -15,7 +15,7 @@ const plans = [
   {
     name: "Premium Terra-Cota",
     tagline: "A experiência mais completa para quem quer um cuidado mais próximo, mais presença nutricional e uma rotina realmente premium.",
-    price: "R$ 379,90",
+    price: "R$ 479,90",
     detail: "10 marmitas com almoço e janta",
     cadence: "Consulta com nutricionista a cada 15 dias",
     features: ["10 marmitas com almoço e jantar", "Consulta inicial com nutricionista", "Acompanhamento mais próximo a cada 15 dias", "Mais variedade, mais suporte e um padrão superior de atendimento"],
