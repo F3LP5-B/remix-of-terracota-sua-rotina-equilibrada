@@ -144,6 +144,10 @@
     font-weight: 600;
     letter-spacing: -0.015em;
   }
+
+  footer .text-primary-foreground\/70 {
+    color: color-mix(in oklab, var(--primary-foreground) 80%, transparent);
+  }
 }
 
 @utility surface-card {
@@ -199,9 +203,36 @@
   transform: none;
 }
 
+@keyframes section-enter {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+main > section:not(.reveal) {
+  animation: section-enter 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+main > section:not(.reveal):nth-child(2) {
+  animation-delay: 80ms;
+}
+
+main > section:not(.reveal):nth-child(3) {
+  animation-delay: 160ms;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  main > section:not(.reveal) {
+    animation: none;
   }
 }
 
