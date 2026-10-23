@@ -3,7 +3,7 @@ import { Menu, X, Leaf } from "lucide-react";
 import { useRouterState } from "@tanstack/react-router";
 import { cn } from "@/lib/utils";
 
-const links = [{ href: "/", label: "Início" }, { href: "/como-funciona", label: "Como funciona" }, { href: "/planos", label: "Planos" }, { href: "/cardapio", label: "Cardápio" }, { href: "/sustentabilidade", label: "Sustentabilidade" }, { href: "/sobre-nos", label: "Sobre nós" }];
+const links = [{ href: "/", label: "Início" }, { href: "/como-funciona", label: "Como funciona" }, { href: "/planos", label: "Planos" }, { href: "/cardapio", label: "Cardápio" }, { href: "/sustentabilidade", label: "Sustentabilidade" }, { href: "/sobre-nos", label: "Sobre nós" }, { href: "/plano-de-negocios", label: "Plano de negócios" }];
 
 export function Header() {
   const [open, setOpen] = useState(false);

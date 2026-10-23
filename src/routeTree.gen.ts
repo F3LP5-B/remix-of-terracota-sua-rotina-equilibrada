@@ -14,6 +14,7 @@ import { Route as CardapioRouteImport } from './routes/cardapio'
 import { Route as ComoFuncionaRouteImport } from './routes/como-funciona'
 import { Route as ContatoRouteImport } from './routes/contato'
 import { Route as FaleConoscoRouteImport } from './routes/fale-conosco'
+import { Route as PlanoDeNegociosRouteImport } from './routes/plano-de-negocios'
 import { Route as PlanosRouteImport } from './routes/planos'
 import { Route as SobreNosRouteImport } from './routes/sobre-nos'
 import { Route as SustentabilidadeRouteImport } from './routes/sustentabilidade'
@@ -43,6 +44,11 @@ const FaleConoscoRoute = FaleConoscoRouteImport.update({
   path: '/fale-conosco',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PlanoDeNegociosRoute = PlanoDeNegociosRouteImport.update({
+  id: '/plano-de-negocios',
+  path: '/plano-de-negocios',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PlanosRoute = PlanosRouteImport.update({
   id: '/planos',
   path: '/planos',
@@ -65,6 +71,7 @@ export interface FileRoutesByFullPath {
   '/como-funciona': typeof ComoFuncionaRoute
   '/contato': typeof ContatoRoute
   '/fale-conosco': typeof FaleConoscoRoute
+  '/plano-de-negocios': typeof PlanoDeNegociosRoute
   '/planos': typeof PlanosRoute
   '/sobre-nos': typeof SobreNosRoute
   '/sustentabilidade': typeof SustentabilidadeRoute
@@ -75,6 +82,7 @@ export interface FileRoutesByTo {
   '/como-funciona': typeof ComoFuncionaRoute
   '/contato': typeof ContatoRoute
   '/fale-conosco': typeof FaleConoscoRoute
+  '/plano-de-negocios': typeof PlanoDeNegociosRoute
   '/planos': typeof PlanosRoute
   '/sobre-nos': typeof SobreNosRoute
   '/sustentabilidade': typeof SustentabilidadeRoute
@@ -86,6 +94,7 @@ export interface FileRoutesById {
   '/como-funciona': typeof ComoFuncionaRoute
   '/contato': typeof ContatoRoute
   '/fale-conosco': typeof FaleConoscoRoute
+  '/plano-de-negocios': typeof PlanoDeNegociosRoute
   '/planos': typeof PlanosRoute
   '/sobre-nos': typeof SobreNosRoute
   '/sustentabilidade': typeof SustentabilidadeRoute
@@ -98,6 +107,7 @@ export interface FileRouteTypes {
     | '/como-funciona'
     | '/contato'
     | '/fale-conosco'
+    | '/plano-de-negocios'
     | '/planos'
     | '/sobre-nos'
     | '/sustentabilidade'
@@ -108,6 +118,7 @@ export interface FileRouteTypes {
     | '/como-funciona'
     | '/contato'
     | '/fale-conosco'
+    | '/plano-de-negocios'
     | '/planos'
     | '/sobre-nos'
     | '/sustentabilidade'
@@ -118,6 +129,7 @@ export interface FileRouteTypes {
     | '/como-funciona'
     | '/contato'
     | '/fale-conosco'
+    | '/plano-de-negocios'
     | '/planos'
     | '/sobre-nos'
     | '/sustentabilidade'
@@ -129,6 +141,7 @@ export interface RootRouteChildren {
   ComoFuncionaRoute: typeof ComoFuncionaRoute
   ContatoRoute: typeof ContatoRoute
   FaleConoscoRoute: typeof FaleConoscoRoute
+  PlanoDeNegociosRoute: typeof PlanoDeNegociosRoute
   PlanosRoute: typeof PlanosRoute
   SobreNosRoute: typeof SobreNosRoute
   SustentabilidadeRoute: typeof SustentabilidadeRoute
@@ -171,6 +184,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FaleConoscoRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/plano-de-negocios': {
+      id: '/plano-de-negocios'
+      path: '/plano-de-negocios'
+      fullPath: '/plano-de-negocios'
+      preLoaderRoute: typeof PlanoDeNegociosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/planos': {
       id: '/planos'
       path: '/planos'
@@ -201,6 +221,7 @@ const rootRouteChildren: RootRouteChildren = {
   ComoFuncionaRoute: ComoFuncionaRoute,
   ContatoRoute: ContatoRoute,
   FaleConoscoRoute: FaleConoscoRoute,
+  PlanoDeNegociosRoute: PlanoDeNegociosRoute,
   PlanosRoute: PlanosRoute,
   SobreNosRoute: SobreNosRoute,
   SustentabilidadeRoute: SustentabilidadeRoute,
