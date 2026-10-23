@@ -11,6 +11,7 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import shareImage from "@/assets/hero-meal.jpg";
 
 function NotFoundComponent() {
   return (
@@ -90,8 +91,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         content:
           "Refeições prontas e planos alimentares personalizados, com embalagens reutilizáveis.",
       },
+      { property: "og:image", content: shareImage },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: shareImage },
     ],
     links: [
       {
