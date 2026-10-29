@@ -7,7 +7,7 @@ const businessPlans = [
     number: "01",
     name: "Plano de Marketing",
     description: "O plano de marketing define as estratégias para promover e vender os produtos ou serviços da empresa. Ele identifica o público-alvo, analisa o mercado e a concorrência, e estabelece ações para atrair e fidelizar clientes. Inclui decisões sobre preço, distribuição, comunicação e posicionamento da marca. Seu objetivo é aumentar a visibilidade e as vendas. É essencial para alinhar a oferta da empresa com as necessidades do mercado.",
-    href: undefined,
+    href: "/Plano%20de%20Marketing(editado).pdf",
   },
   {
     number: "02",
