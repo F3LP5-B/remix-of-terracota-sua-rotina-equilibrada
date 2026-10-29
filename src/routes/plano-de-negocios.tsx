@@ -26,6 +26,7 @@ const businessPlans = [
     name: "Plano Financeiro",
     description: "O plano financeiro reúne todas as informações econômicas do negócio. Apresenta investimentos iniciais, custos fixos e variáveis, receitas e projeções de lucro. Permite avaliar a viabilidade e a rentabilidade da empresa. Serve também como base para controlar o fluxo de caixa e tomar decisões estratégicas. É o coração do planejamento empresarial.",
     href: "/Plano%20Financeiro%20-%20Terra%20Cota.xlsx",
+    label: "Abrir Excel",
   },
 ] as const;
 
@@ -61,7 +62,10 @@ function BusinessPlan() {
           <div className="mt-6 space-y-4">
             {businessPlans.map((plan) => <article key={plan.name} className="rounded-3xl border border-border bg-card p-6 shadow-[var(--shadow-soft)] transition-all hover:-translate-y-0.5 hover:border-leaf/50 sm:p-7">
               <div className="flex items-start justify-between gap-4"><div className="flex items-start gap-4"><span className="font-display text-2xl text-leaf">{plan.number || ""}</span><div><h3 className="font-display text-2xl text-cocoa">{plan.name}</h3><p className="mt-3 text-sm leading-relaxed text-muted-foreground">{plan.description}</p></div></div></div>
-              {plan.href ? <a href={plan.href} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex items-center gap-2 rounded-full bg-leaf px-5 py-3 text-sm font-medium text-primary-foreground transition-all hover:-translate-y-0.5 hover:brightness-110"><ArrowDownToLine className="h-4 w-4" />Abrir PDF</a> : <span className="mt-6 inline-flex cursor-not-allowed items-center gap-2 rounded-full bg-muted px-5 py-3 text-sm font-medium text-muted-foreground"><ArrowDownToLine className="h-4 w-4" />PDF em breve</span>}
+              {plan.href ? <a href={plan.href} target="_blank" rel="noopener noreferrer" onClick={(event) => {
+                event.preventDefault();
+                window.open(plan.href, "_blank", "noopener,noreferrer");
+              }} className="mt-6 inline-flex items-center gap-2 rounded-full bg-leaf px-5 py-3 text-sm font-medium text-primary-foreground transition-all hover:-translate-y-0.5 hover:brightness-110"><ArrowDownToLine className="h-4 w-4" />{plan.label ?? "Abrir PDF"}</a> : <span className="mt-6 inline-flex cursor-not-allowed items-center gap-2 rounded-full bg-muted px-5 py-3 text-sm font-medium text-muted-foreground"><ArrowDownToLine className="h-4 w-4" />PDF em breve</span>}
             </article>)}
           </div>
         </div>
