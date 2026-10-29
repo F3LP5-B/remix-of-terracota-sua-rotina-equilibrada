@@ -25,7 +25,7 @@ const businessPlans = [
     number: "04",
     name: "Plano Financeiro",
     description: "O plano financeiro reúne todas as informações econômicas do negócio. Apresenta investimentos iniciais, custos fixos e variáveis, receitas e projeções de lucro. Permite avaliar a viabilidade e a rentabilidade da empresa. Serve também como base para controlar o fluxo de caixa e tomar decisões estratégicas. É o coração do planejamento empresarial.",
-    href: undefined,
+    href: "/Plano%20Financeiro%20-%20Terra%20Cota.xlsx",
   },
 ] as const;
 
