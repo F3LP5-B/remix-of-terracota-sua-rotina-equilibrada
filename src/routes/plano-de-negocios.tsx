@@ -7,25 +7,25 @@ const businessPlans = [
     number: "01",
     name: "Plano de Marketing",
     description: "O plano de marketing define as estratégias para promover e vender os produtos ou serviços da empresa. Ele identifica o público-alvo, analisa o mercado e a concorrência, e estabelece ações para atrair e fidelizar clientes. Inclui decisões sobre preço, distribuição, comunicação e posicionamento da marca. Seu objetivo é aumentar a visibilidade e as vendas. É essencial para alinhar a oferta da empresa com as necessidades do mercado.",
-    href: "/Plano%20de%20Marketing.pdf",
+    href: undefined,
   },
   {
     number: "02",
     name: "Plano Operacional",
     description: "O plano operacional descreve como a empresa funcionará no dia a dia. Define os processos produtivos, a localização, os recursos necessários e o fluxo de atividades. Também especifica a capacidade de produção e os prazos de entrega. Ele garante que as operações sejam eficientes e bem coordenadas. É o guia prático que transforma a estratégia em ação.",
-    href: "/Plano%20Operacional.pdf",
+    href: "/Plano%20Operacional%20(editado).pdf",
+  },
+  {
+    number: "03",
+    name: "Plano Legal",
+    description: "O plano legal trata dos aspectos jurídicos da empresa. Define o tipo de sociedade, o regime tributário e as licenças necessárias para funcionamento. Inclui registros, contratos e normas que devem ser seguidas. Garante que o negócio atue de forma regular e segura. É essencial para evitar problemas legais e fiscais.",
+    href: "/Aspectos%20Juridicos.pdf",
   },
   {
     number: "04",
-    name: "Plano Legal",
-    description: "O plano legal trata dos aspectos jurídicos da empresa. Define o tipo de sociedade, o regime tributário e as licenças necessárias para funcionamento. Inclui registros, contratos e normas que devem ser seguidas. Garante que o negócio atue de forma regular e segura. É essencial para evitar problemas legais e fiscais.",
-    href: "https://drive.google.com/drive/folders/1VT2LKTzDdyW8tRou0kDV8-aB3Rg9cKiy?usp=sharing",
-  },
-  {
-    number: "05",
     name: "Plano Financeiro",
     description: "O plano financeiro reúne todas as informações econômicas do negócio. Apresenta investimentos iniciais, custos fixos e variáveis, receitas e projeções de lucro. Permite avaliar a viabilidade e a rentabilidade da empresa. Serve também como base para controlar o fluxo de caixa e tomar decisões estratégicas. É o coração do planejamento empresarial.",
-    href: "https://docs.google.com/spreadsheets/d/1_0QanTV6tTFSyTSSDpTAzKtAhQJlmFmJ/edit?usp=sharing&ouid=112444853776375972457&rtpof=true&sd=true",
+    href: undefined,
   },
 ] as const;
 
@@ -61,7 +61,7 @@ function BusinessPlan() {
           <div className="mt-6 space-y-4">
             {businessPlans.map((plan) => <article key={plan.name} className="rounded-3xl border border-border bg-card p-6 shadow-[var(--shadow-soft)] transition-all hover:-translate-y-0.5 hover:border-leaf/50 sm:p-7">
               <div className="flex items-start justify-between gap-4"><div className="flex items-start gap-4"><span className="font-display text-2xl text-leaf">{plan.number || ""}</span><div><h3 className="font-display text-2xl text-cocoa">{plan.name}</h3><p className="mt-3 text-sm leading-relaxed text-muted-foreground">{plan.description}</p></div></div></div>
-              {plan.href ? <a href={plan.href} download={plan.href.startsWith("/") ? true : undefined} target={plan.href.startsWith("/") ? undefined : "_blank"} rel={plan.href.startsWith("/") ? undefined : "noreferrer"} className="mt-6 inline-flex items-center gap-2 rounded-full bg-leaf px-5 py-3 text-sm font-medium text-primary-foreground transition-all hover:-translate-y-0.5 hover:brightness-110"><ArrowDownToLine className="h-4 w-4" />{plan.href.startsWith("/") ? "Baixar PDF" : "Baixar material"}</a> : <span className="mt-6 inline-flex cursor-not-allowed items-center gap-2 rounded-full bg-muted px-5 py-3 text-sm font-medium text-muted-foreground"><ArrowDownToLine className="h-4 w-4" />PDF em breve</span>}
+              {plan.href ? <a href={plan.href} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex items-center gap-2 rounded-full bg-leaf px-5 py-3 text-sm font-medium text-primary-foreground transition-all hover:-translate-y-0.5 hover:brightness-110"><ArrowDownToLine className="h-4 w-4" />Abrir PDF</a> : <span className="mt-6 inline-flex cursor-not-allowed items-center gap-2 rounded-full bg-muted px-5 py-3 text-sm font-medium text-muted-foreground"><ArrowDownToLine className="h-4 w-4" />PDF em breve</span>}
             </article>)}
           </div>
         </div>
